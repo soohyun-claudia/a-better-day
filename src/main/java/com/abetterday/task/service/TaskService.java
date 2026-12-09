@@ -62,9 +62,9 @@ public class TaskService {
         return tasks.stream().map(this::toResponse).toList();
     }
 
-    /** 서울 기준 오늘 완료한 task를 완료 시각 내림차순으로 조회한다. */
-    public List<TaskResponse> getDoneToday() {
-        OffsetDateTime start = LocalDate.now(clock).atStartOfDay(clock.getZone()).toOffsetDateTime();
+    /** 지정한 서울 날짜에 완료한 task를 완료 시각 내림차순으로 조회한다. 호출자가 정한 기준 날짜를 그대로 쓴다. */
+    public List<TaskResponse> getDoneToday(LocalDate today) {
+        OffsetDateTime start = today.atStartOfDay(clock.getZone()).toOffsetDateTime();
         OffsetDateTime end = start.plusDays(1);
         return taskRepository.findDoneToday(start, end).stream().map(this::toResponse).toList();
     }

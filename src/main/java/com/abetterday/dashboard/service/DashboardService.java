@@ -45,22 +45,23 @@ public class DashboardService {
 
     /** 화면 전체 데이터를 한 번에 조립한다. */
     public DashboardResponse getDashboard() {
+        // 자정을 걸친 요청에서도 완료 조회 범위와 상단 날짜가 어긋나지 않도록 날짜를 한 번만 정한다.
+        LocalDate today = LocalDate.now(clock);
         List<TaskResponse> todos = taskService.getTasks(List.of(TaskStatus.TODO, TaskStatus.DOING)).stream()
                 .sorted(TODO_ORDER).toList();
-        List<TaskResponse> dones = taskService.getDoneToday();
+        List<TaskResponse> dones = taskService.getDoneToday(today);
         List<TaskResponse> wishes = taskService.getTasks(List.of(TaskStatus.WISH)).stream()
                 .sorted(Comparator.comparing(TaskResponse::createdAt)).toList();
 
         return new DashboardResponse(
-                buildTopBar(todos, dones.size()),
+                buildTopBar(today, todos, dones.size()),
                 new TodayTodoPanel(limit(todos, MAX_TODO_ITEMS), todos.size(), hidden(todos, MAX_TODO_ITEMS)),
                 new DonePanel(limit(dones, MAX_DONE_ITEMS), dones.size()),
                 new WishPanel(limit(wishes, MAX_WISH_ITEMS), wishes.size(), hidden(wishes, MAX_WISH_ITEMS)));
     }
 
     /** 상단 바(오늘 날짜, 집중할 일, 진행률)를 만든다. */
-    private TopBar buildTopBar(List<TaskResponse> todos, int doneCount) {
-        LocalDate today = LocalDate.now(clock);
+    private TopBar buildTopBar(LocalDate today, List<TaskResponse> todos, int doneCount) {
         TaskResponse doing = todos.stream()
                 .filter(t -> t.status() == TaskStatus.DOING).findFirst().orElse(null);
         return new TopBar(today.toString(), today.format(DATE_LABEL_FORMAT), doing,
