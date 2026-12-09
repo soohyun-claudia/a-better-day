@@ -134,12 +134,12 @@
 - [x] API 실패 시 오류 토스트 표시, 기존 화면 유지
 
 ### T-17b. app.js 작성 (이벤트·스타일)
-- [ ] 이벤트 위임: 체크 → `patchTask(id, {status:'DONE'})` → 재조회
-- [ ] 이벤트 위임: ▶ → `patchTask(id, {status:'DOING'})` → 재조회
-- [ ] 이벤트 위임: "이번 주" → `patchTask(id, {status:'TODO'})` → 재조회
-- [ ] 빠른 추가 Enter 처리: IME 조합 중 무시, 공백 무시, `dueDate: dashboard.topBar.today` 사용, 성공 시 입력창 초기화
-- [ ] DOING 파란 점 깜빡임 애니메이션 (CSS, prefers-reduced-motion 대응)
-- [ ] 체크 버튼 호버 스타일 적용
+- [x] 이벤트 위임: 체크 → `patchTask(id, {status:'DONE'})` → 재조회
+- [x] 이벤트 위임: ▶ → `patchTask(id, {status:'DOING'})` → 재조회
+- [x] 이벤트 위임: "이번 주" → `patchTask(id, {status:'TODO'})` → 재조회
+- [x] 빠른 추가 Enter 처리: IME 조합 중 무시, 공백 무시, `dueDate: dashboard.topBar.today` 사용, 성공 시 입력창 초기화
+- [x] DOING 파란 점 깜빡임 애니메이션 (CSS, prefers-reduced-motion 대응)
+- [x] 체크 버튼 호버 스타일 적용
 
 ---
 

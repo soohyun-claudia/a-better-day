@@ -21,6 +21,6 @@
 | T-17a-R01 | T-17a | P2 | `src/main/resources/static/js/app.js:56`, `src/main/resources/static/js/api.js:65` | 15초 후 타이머는 정리되지만 기존 HTTP 요청이 취소되지 않음 | Chrome에서 7번 응답을 보류한 채 15초를 기다리면 토스트가 뜨고 8번이 시작되지만 7번은 여전히 대기 중이며 signal이 없다. 영구 지연이 반복될 때 연결이 쌓일 수 있다. | 제한 시 실제 요청도 취소하고 타이머 정리와 늦은 응답 차단을 유지 | OPEN |
 | T-17a-R02 | T-17a | P2 | `src/main/resources/static/js/app.js:68`, `src/main/resources/static/js/render.js:65` | 갱신 시 작업 버튼의 키보드 포커스가 사라짐 | 완료 버튼에 포커스 후 주기 갱신 콜백을 실행하면 기존 버튼이 DOM에서 제거되고 포커스가 body로 이동. 입력창은 유지됨 | 새 행에 같은 data-action과 data-id의 버튼이 있으면 포커스를 복원하고, 삭제된 행의 이동 기준도 정함 | OPEN |
 | T-17a-R03 | T-17a | P3 | `src/main/resources/static/index.html:83`, `src/main/resources/static/js/app.js:72` | 하단 이번 주 완료 숫자가 서버 데이터와 연결되지 않음 | 샘플 응답 갱신 뒤에도 weekDoneNum은 대시다. 현재 DashboardResponse에는 주간 완료 집계 필드가 없음 | 후속 Spec의 주간 완료 계약과 렌더링을 함께 연결 | OPEN |
-| T-17a-R04 | T-17a | P3 | `src/main/resources/static/js/app.js:106`, `:59`, `:62`, `:115` | 일부 함수의 주석이 한 줄 요약 형식과 일치하지 않음 | refreshAll의 요약은 여러 줄이며 Promise 실행자·제한 타이머·정리 콜백에 별도 한 줄 요약이 없음 | code-conventions 14~15줄에 맞춰 한 줄 함수 요약 형식을 적용 | OPEN |
+| T-17a-R04 | T-17a | P3 | `src/main/resources/static/js/app.js:77`, `:79`, `:86`, `:135`, `:140` | 기존 일부 함수의 주석이 한 줄 요약 형식과 달랐음 | T-17b에서 콜백을 이름 있는 함수로 분리하고 각 함수 및 refreshAll에 한 줄 JSDoc을 적용한 것을 정적으로 확인 | 한 줄 함수 요약 형식 적용 완료. 상세 근거는 T-17b-review.md 참조 | RESOLVED |
 
 T-19 오등록 정정 이력은 보존한다.
