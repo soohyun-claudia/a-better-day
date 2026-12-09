@@ -16,7 +16,7 @@ import org.junit.jupiter.params.provider.*;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/** Spring·DB 없이 T-20 정렬·집계 계약과 D04 현재 동작을 검증한다. */
+/** Spring·DB 없이 T-20 정렬·집계와 확정된 D04 정책을 검증한다. */
 class DashboardServiceTest {
     private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
     private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-11-10T15:00:00Z"), SEOUL);
@@ -34,7 +34,7 @@ class DashboardServiceTest {
     /** 상태별 목록을 주입한다. */
     private void givenLists(List<TaskResponse> todos, List<TaskResponse> dones, List<TaskResponse> wishes) {
         when(tasks.getTasks(List.of(TaskStatus.TODO, TaskStatus.DOING))).thenReturn(todos);
-        when(tasks.getDoneToday()).thenReturn(dones);
+        when(tasks.getDoneToday(any(LocalDate.class))).thenReturn(dones);
         when(tasks.getTasks(List.of(TaskStatus.WISH))).thenReturn(wishes);
     }
 
@@ -132,7 +132,7 @@ class DashboardServiceTest {
         assertThat(response.topBar().doingTask()).isNull();
         verify(tasks).getTasks(List.of(TaskStatus.TODO, TaskStatus.DOING));
         verify(tasks).getTasks(List.of(TaskStatus.WISH));
-        verify(tasks).getDoneToday();
+        verify(tasks).getDoneToday(BASE.toLocalDate());
         verifyNoMoreInteractions(tasks);
     }
 
@@ -169,10 +169,10 @@ class DashboardServiceTest {
         assertThat(bar.doingTask()).isNull();
     }
 
-    /** D04의 날짜만 있는 마감 순서는 현재 동작만 기록한다. */
+    /** 같은 날짜의 시각 없는 마감은 시각 있는 마감 뒤에 오는지 검증한다. */
     @Test
-    @DisplayName("D04 관찰: 같은 날짜에서는 시각 있는 마감이 먼저")
-    void observeUntimedDuePolicy() {
+    @DisplayName("D04-1: 같은 날짜에서는 시각 있는 마감이 먼저")
+    void sortsUntimedDueAfterTimedDue() {
         // given
         var date = LocalDate.of(2026, 11, 11);
         var untimed = item(1, TaskStatus.TODO, TaskPriority.HIGH, date, null, -100);
@@ -182,15 +182,15 @@ class DashboardServiceTest {
         assertThat(service.getDashboard().todayTodo().items()).containsExactly(timed, untimed);
     }
 
-    /** D04의 소수 퍼센트는 현재 반올림 결과만 기록한다. */
-    @DisplayName("D04 관찰: 소수 퍼센트의 현재 반올림")
+    /** 소수 퍼센트를 정수로 반올림하는지 검증한다. */
+    @DisplayName("D04-2: 소수 퍼센트의 정수 반올림")
     @ParameterizedTest
     @CsvSource({"2,1,33", "1,2,67", "7,1,13"})
-    void observeFractionPolicy(int remaining, int done, int observed) {
+    void roundsFractionalProgress(int remaining, int done, int expected) {
         // given
         givenLists(items(remaining, TaskStatus.TODO), items(done, TaskStatus.DONE), List.of());
         // when / then
-        assertThat(service.getDashboard().topBar().progress().percent()).isEqualTo(observed);
+        assertThat(service.getDashboard().topBar().progress().percent()).isEqualTo(expected);
     }
 
     /** 고정 Clock에서는 실제 완료 조회 구간과 상단 날짜가 일치한다. */
@@ -212,15 +212,16 @@ class DashboardServiceTest {
         assertThat(response.topBar().today()).isEqualTo(expected.toString());
     }
 
-    /** 실제 TaskService와 목 Repository로 자정 걸침의 현재 날짜 불일치를 재현한다. */
-    @Test
-    @DisplayName("D04 관찰: 완료 조회는 전날, 상단 날짜는 다음 날이 될 수 있음")
-    void observeCrossMidnightRequest() {
+    /** 자정 직전과 직후 요청에서 첫 서울 날짜를 완료 조회와 상단 바에 공유하는지 검증한다. */
+    @ParameterizedTest
+    @CsvSource({"2026-11-10T14:59:59Z,2026-11-10,2026년 11월 10일 (화)",
+            "2026-11-10T15:00:00Z,2026-11-11,2026년 11월 11일 (수)"})
+    @DisplayName("D04-3: 자정 직전·직후 요청은 시작 날짜로 완료 조회와 상단 바를 구성")
+    void usesRequestStartDateAcrossMidnight(Instant firstRead, LocalDate expected, String dateLabel) {
         // given
         Clock crossing = mock(Clock.class);
         when(crossing.getZone()).thenReturn(SEOUL);
-        when(crossing.instant()).thenReturn(Instant.parse("2026-11-10T14:59:59Z"),
-                Instant.parse("2026-11-10T15:00:00Z"));
+        when(crossing.instant()).thenReturn(firstRead, firstRead.plusSeconds(1));
         TaskRepository repository = mock(TaskRepository.class);
         when(repository.findByStatusIn(anyList())).thenReturn(List.of());
         when(repository.findDoneToday(any(), any())).thenReturn(List.of());
@@ -229,11 +230,15 @@ class DashboardServiceTest {
         // when
         var response = service.getDashboard();
         // then
-        verify(repository).findDoneToday(OffsetDateTime.parse("2026-11-10T00:00:00+09:00"),
-                OffsetDateTime.parse("2026-11-11T00:00:00+09:00"));
-        assertThat(response.topBar().today()).isEqualTo("2026-11-11");
-        verify(repository).findByStatusIn(List.of(TaskStatus.TODO, TaskStatus.DOING));
-        verify(repository).findByStatusIn(List.of(TaskStatus.WISH));
+        var start = expected.atStartOfDay(SEOUL).toOffsetDateTime();
+        var calls = inOrder(crossing, repository);
+        calls.verify(crossing).instant();
+        calls.verify(repository).findByStatusIn(List.of(TaskStatus.TODO, TaskStatus.DOING));
+        calls.verify(repository).findDoneToday(start, start.plusDays(1));
+        calls.verify(repository).findByStatusIn(List.of(TaskStatus.WISH));
+        verify(crossing, times(1)).instant();
         verifyNoMoreInteractions(repository);
+        assertThat(response.topBar().today()).isEqualTo(expected.toString());
+        assertThat(response.topBar().dateLabel()).isEqualTo(dateLabel);
     }
 }
