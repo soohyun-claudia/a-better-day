@@ -6,8 +6,7 @@ const TODO_EMPTY_TEXT = '남은 할 일이 없어요';
 const WISH_EMPTY_TEXT = '하고 싶은 일을 적어 보세요';
 const DOING_BADGE_TEXT = '진행 중';
 const PROMOTE_BUTTON_TEXT = '이번 주';
-const SCHEDULE_PLACEHOLDER_TEXT = '일정은 다음 단계에서 구현됩니다';
-const BOTTOM_PLACEHOLDER_TEXT = '다음 단계에서 구현됩니다';
+const BOTTOM_PLACEHOLDER_TEXT = 'Spec 4에서 구현 예정';
 const DASH_TEXT = '-';
 const DOING_STATUS = 'DOING';
 const DISPLAY_TIME_ZONE = 'Asia/Seoul';
@@ -103,10 +102,10 @@ function createTodoMeta(task, isDoing) {
   }
   const priority = PRIORITY_LABELS[task.priority];
   if (priority) {
-    meta.append(createEl('span', priority.isHigh ? 'txt_task_priority_high' : 'txt_task_priority', priority.text));
+    meta.append(createEl('span', priority.isHigh ? 'txt_priority_high' : 'txt_task_priority', priority.text));
   }
   if (task.dueLabel) {
-    meta.append(createEl('span', task.urgent ? 'txt_task_due_urgent' : 'txt_task_due', task.dueLabel));
+    meta.append(createEl('span', task.urgent ? 'txt_due_urgent' : 'txt_task_due', task.dueLabel));
   }
   return meta;
 }
@@ -192,12 +191,12 @@ export function renderWishPanel(wish) {
   setNote('wishHiddenNote', wish.hiddenCount > 0 ? `외 ${wish.hiddenCount}개는 접어 두었어요` : '');
 }
 
-/** 오늘 일정 영역에 구현 예정 안내를 그린다. (일정 기능은 다음 Spec) */
+/** 오늘 일정 본문을 비운다. "Spec 3에서 구현 예정" 안내는 index.html 헤더에 한 번만 있고 여기서 더하지 않는다. */
 export function renderSchedulePlaceholder() {
-  byId('scheduleBody').replaceChildren(createEl('div', 'txt_empty_list', SCHEDULE_PLACEHOLDER_TEXT));
+  byId('scheduleBody').replaceChildren();
 }
 
-/** 하단 바의 요일별 완료 영역에 구현 예정 안내를 그린다. (집계 기능은 다음 Spec) */
+/** 하단 바의 요일별 완료 영역에 REQ-4-7의 "Spec 4에서 구현 예정" 안내만 그린다. */
 export function renderBottomBarPlaceholder() {
   byId('boxWeekdayDone').replaceChildren(createEl('div', 'txt_muted', BOTTOM_PLACEHOLDER_TEXT));
 }

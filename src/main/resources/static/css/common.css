@@ -106,6 +106,7 @@
   --color-input-border: #2f384b;
   --color-btn-border: #3a4358;
   --color-green-soft: rgba(111, 211, 154, 0.15);
+  --color-blue-soft: rgba(98, 174, 255, 0.12);
   --bs-body-font-weight: 500;
   --font-sans: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -278,21 +279,6 @@ body {
   border-color: var(--color-blue);
 }
 
-/* 버튼 공통 */
-.btn_icon {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 1px solid var(--color-btn-border);
-  background: transparent;
-  color: var(--color-text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.btn_icon:focus-visible,
 .tf_task_add:focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 2px;
@@ -361,6 +347,7 @@ body {
 
 .box_task_doing {
   border-color: var(--color-blue);
+  background-color: var(--color-blue-soft);
 }
 
 .box_task_urgent {
@@ -393,8 +380,8 @@ body {
   font-weight: 700;
 }
 
-.txt_task_priority_high,
-.txt_task_due_urgent {
+.txt_priority_high,
+.txt_due_urgent {
   color: var(--color-orange);
   font-weight: 700;
 }
