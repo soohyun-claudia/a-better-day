@@ -320,9 +320,12 @@ record WishPanel(
 **DashboardService.getDashboard()** — `@Transactional(readOnly = true)`
 1. 오늘 할 일: TODO·DOING을 정렬(DOING → priority → due → createdAt)해 최대 7개
    - 마감(due) 정렬은 날짜 → 시각 순, 마감 없음은 뒤 + totalCount + hiddenCount
+   - [D04-1 확정] 같은 날짜·상태·우선순위에서 시각 없는 마감은 시각 있는 마감 뒤에 둔다.
 2. 한 일: 오늘(서울 자정~) 완료를 doneAt 내림차순 최대 4개 + doneCount
+   - [D04-3 확정] 요청 시작 시 서울 날짜를 한 번만 정해 완료 조회 범위와 상단 바 today에 같은 값을 쓴다. 마감 문구(dueLabel)는 이 날짜에 고정하지 않는다.
 3. 하고 싶은 일: WISH를 생성 오름차순 최대 4개 + totalCount + hiddenCount
 4. 진행률: done / (남은 TODO·DOING + 오늘 완료) 퍼센트 (분모 0이면 0%, 반올림한 정수 퍼센트)
+   - [D04-2 확정] 진행률은 반올림한 정수 퍼센트이고, 분모가 0이면 0%다.
 5. 상단 바: today(ISO)·dateLabel·doingTask(없으면 null)·progress
 6. 각 TaskResponse는 DueLabeler로 dueLabel·urgent 계산
 > 일정·하단 바는 이번 spec 범위 밖이라 빈/자리 데이터로 둔다.
