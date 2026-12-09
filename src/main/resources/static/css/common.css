@@ -225,6 +225,14 @@ body {
   line-height: 1;
 }
 
+/* 오류 토스트: 색 의미(주황·파랑·초록·빨강)를 쓰지 않는 중립 톤 */
+.box_toast {
+  background-color: var(--color-card-inner);
+  color: var(--color-text);
+  border: 1px solid var(--color-btn-border);
+  border-radius: var(--radius-card);
+}
+
 /* 공통 보조 */
 .hide {
   display: none !important;

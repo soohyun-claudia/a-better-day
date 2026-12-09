@@ -126,12 +126,12 @@
 - [x] 사용자 입력 텍스트는 `textContent`로 삽입 (XSS 방지)
 
 ### T-17a. app.js 작성 (갱신·로드)
-- [ ] `refreshAll()`: `fetchDashboard()` 후 각 패널 렌더링
-- [ ] 초기 로드 (`DOMContentLoaded`)
-- [ ] `setInterval(refreshAll, 30000)` 설정
-- [ ] 30초 갱신 시 포커스·입력 내용 보존 처리
-- [ ] 자정 감지: 날짜 변경 시 전체 재로드
-- [ ] API 실패 시 오류 토스트 표시, 기존 화면 유지
+- [x] `refreshAll()`: `fetchDashboard()` 후 각 패널 렌더링
+- [x] 초기 로드 (`DOMContentLoaded`)
+- [x] `setInterval(refreshAll, 30000)` 설정
+- [x] 30초 갱신 시 포커스·입력 내용 보존 처리
+- [x] 자정 감지: 날짜 변경 시 전체 재로드
+- [x] API 실패 시 오류 토스트 표시, 기존 화면 유지
 
 ### T-17b. app.js 작성 (이벤트·스타일)
 - [ ] 이벤트 위임: 체크 → `patchTask(id, {status:'DONE'})` → 재조회

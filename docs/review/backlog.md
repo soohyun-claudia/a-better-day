@@ -18,4 +18,9 @@
 | T-16-R03 | T-16 | P2 | `src/main/resources/static/js/render.js:196`, `:201` | 일정 안내 중복과 하단 Spec 4 안내 삭제 | 기존 HTML에서 두 자리 렌더러를 실행하면 일정에 기존 Spec 3 외의 안내가 추가되고 하단의 Spec 4 안내가 일반 문구로 교체됨. T-14-R01의 정적 골격 정정 이후 렌더 단계에서 생긴 문제 | 일정과 하단에 지정된 Spec 3·4 안내를 각 한 번 표시(REQ-4-6·4-7) | OPEN |
 | T-16-R04 | T-16 | P3 | `src/main/resources/static/js/render.js:106`, `:109` | 생성 클래스 이름 두 개가 최대 세 단계 규칙을 넘음 | `txt_task_priority_high`와 `txt_task_due_urgent`는 네 단계이며 common.css:279에서도 사용 | 등록된 prefix를 유지하면서 세 단계 이내로 이름을 정리 | OPEN |
 
+| T-17a-R01 | T-17a | P2 | `src/main/resources/static/js/app.js:56`, `src/main/resources/static/js/api.js:65` | 15초 후 타이머는 정리되지만 기존 HTTP 요청이 취소되지 않음 | Chrome에서 7번 응답을 보류한 채 15초를 기다리면 토스트가 뜨고 8번이 시작되지만 7번은 여전히 대기 중이며 signal이 없다. 영구 지연이 반복될 때 연결이 쌓일 수 있다. | 제한 시 실제 요청도 취소하고 타이머 정리와 늦은 응답 차단을 유지 | OPEN |
+| T-17a-R02 | T-17a | P2 | `src/main/resources/static/js/app.js:68`, `src/main/resources/static/js/render.js:65` | 갱신 시 작업 버튼의 키보드 포커스가 사라짐 | 완료 버튼에 포커스 후 주기 갱신 콜백을 실행하면 기존 버튼이 DOM에서 제거되고 포커스가 body로 이동. 입력창은 유지됨 | 새 행에 같은 data-action과 data-id의 버튼이 있으면 포커스를 복원하고, 삭제된 행의 이동 기준도 정함 | OPEN |
+| T-17a-R03 | T-17a | P3 | `src/main/resources/static/index.html:83`, `src/main/resources/static/js/app.js:72` | 하단 이번 주 완료 숫자가 서버 데이터와 연결되지 않음 | 샘플 응답 갱신 뒤에도 weekDoneNum은 대시다. 현재 DashboardResponse에는 주간 완료 집계 필드가 없음 | 후속 Spec의 주간 완료 계약과 렌더링을 함께 연결 | OPEN |
+| T-17a-R04 | T-17a | P3 | `src/main/resources/static/js/app.js:106`, `:59`, `:62`, `:115` | 일부 함수의 주석이 한 줄 요약 형식과 일치하지 않음 | refreshAll의 요약은 여러 줄이며 Promise 실행자·제한 타이머·정리 콜백에 별도 한 줄 요약이 없음 | code-conventions 14~15줄에 맞춰 한 줄 함수 요약 형식을 적용 | OPEN |
+
 T-19 오등록 정정 이력은 보존한다.
