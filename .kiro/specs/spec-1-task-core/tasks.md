@@ -185,12 +185,12 @@
 ## PHASE 6. 검증
 
 ### T-22. 통합 확인
-- [ ] `docker compose up -d` 후 앱 실행, Flyway V1 마이그레이션 성공 확인
-- [ ] 브라우저에서 `localhost:8090` 접속, `GET /api/dashboard`로 모든 패널 렌더링 확인
-- [ ] 체크 → DONE, ▶ → DOING (기존 DOING → TODO), 이번 주 버튼 → TODO 승격 동작 확인 (모두 PATCH /api/tasks/{id})
-- [ ] 빠른 추가 Enter로 TODO 생성(due_date=서버 today), 공백 입력 무시 확인
-- [ ] 30초 자동 갱신(fetchDashboard) 중 입력창 포커스·내용 유지 확인
-- [ ] 1920×1080에서 스크롤 없이 한 화면에 표시 확인
-- [ ] 한 일 패널에서 오늘 완료 항목 + 완료 시각 확인
-- [ ] 하고 싶은 일 패널에서 WISH 샘플 데이터 표시, 4개 초과 시 "외 N개는 접어 두었어요" 확인
-- [ ] `scripts/dev-seed.sql` 수동 실행 후 샘플 데이터 표시 확인
+- [x] `docker compose up -d` 후 앱 실행, Flyway V1 마이그레이션 성공 확인
+- [x] 브라우저에서 `localhost:8090` 접속, `GET /api/dashboard`로 모든 패널 렌더링 확인
+- [x] 체크 → DONE, ▶ → DOING (기존 DOING → TODO), 이번 주 버튼 → TODO 승격 동작 확인 (모두 PATCH /api/tasks/{id})
+- [x] 빠른 추가 Enter로 TODO 생성(due_date=서버 today), 공백 입력 무시 확인
+- [x] 30초 자동 갱신(fetchDashboard) 중 입력창 포커스·내용 유지 확인
+- [x] 1920×1080에서 스크롤 없이 한 화면에 표시 확인
+- [x] 한 일 패널에서 오늘 완료 항목 + 완료 시각 확인
+- [x] 하고 싶은 일 패널에서 WISH 샘플 데이터 표시, 4개 초과 시 "외 N개는 접어 두었어요" 확인
+- [x] `scripts/dev-seed.sql` 수동 실행 후 샘플 데이터 표시 확인
