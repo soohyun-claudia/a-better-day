@@ -6,7 +6,7 @@
 [Browser: index.html + JS]
         │  REST (JSON) — 화면은 GET /api/dashboard 한 번, 쓰기는 /api/tasks
         ▼
-[Spring Boot 4.1.2 :8080]
+[Spring Boot 4.1.2 :8090]
   ├── TaskController       (/api/tasks)
   ├── DashboardController  (/api/dashboard)
   ├── TaskService / DashboardService
@@ -15,7 +15,7 @@
   └── Task (Entity)
         │  JDBC (HikariCP)
         ▼
-[PostgreSQL 17 :5432]
+[PostgreSQL 17 :5433]
   └── task 테이블 (Flyway 관리)
 ```
 
@@ -107,6 +107,7 @@ LocalDate thisSunday = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)
 | 그 외 | "M/D 마감" |
 
 > **주의**: "이번 주 마감" 판정은 `due_date`가 정확히 이번 주 일요일과 일치할 때만 적용한다.  
+> **일요일 당일**: 오늘이 일요일이면 `nextOrSame(SUNDAY)`는 오늘을 가리키지만, `due_date == 오늘`이 먼저 적용되어 표시는 "오늘 중"이다. "이번 주 마감"은 월~토에 저장된 이번 주 일요일 마감에만 나타난다.  
 > 다음 주가 되면 동일한 날짜가 "M/D 마감"(지난 날짜)으로 자연스럽게 변한다.  
 > 사용자가 직접 이번 주 일요일을 날짜로 지정해도 동일하게 "이번 주 마감"으로 표시된다(Spec 2 이후 해당).
 
@@ -213,6 +214,7 @@ public class Task {
 | GET | /api/dashboard | 화면 전체 데이터 한 번 | - | 200, DashboardResponse |
 | PATCH | /api/tasks/{id} | 상태 전환 / 승격 (본문에 바꿀 값) | ChangeStatusRequest | 200, TaskResponse |
 
+> status 누락 요청(`{}` 등)은 400이다. (생성·상태 변경 공통)
 > 경로에 동사를 쓰지 않는다. 상태 전환·승격 모두 `PATCH /api/tasks/{id}` 본문 `{"status": ...}` 하나로 보내고, 부수 변경(기존 DOING→TODO, 승격 기본값)은 서버가 처리한다.
 
 **CreateTaskRequest** (record, Bean Validation)
@@ -221,7 +223,7 @@ record CreateTaskRequest(
     @NotBlank @Size(max = 200) String title,   // 생성자에서 앞뒤 공백 제거
     TaskStatus status,                          // 필수, 생성 시 WISH/TODO만
     TaskPriority priority,                      // 선택, 기본 MEDIUM
-    @Size(max = 50) String category,            // 선택
+    @Size(max = 50) String category,            // 선택, 빈 문자열은 null로 저장
     LocalDate dueDate,                          // 선택
     LocalTime dueTime                           // 선택, dueDate가 있을 때만
 ) {}
@@ -316,10 +318,14 @@ record WishPanel(
 4. Task 생성 → 저장 → 201 + TaskResponse
 
 **DashboardService.getDashboard()** — `@Transactional(readOnly = true)`
-1. 오늘 할 일: TODO·DOING을 정렬(DOING → priority → due → createdAt)해 최대 7개 + totalCount + hiddenCount
+1. 오늘 할 일: TODO·DOING을 정렬(DOING → priority → due → createdAt)해 최대 7개
+   - 마감(due) 정렬은 날짜 → 시각 순, 마감 없음은 뒤 + totalCount + hiddenCount
+   - [D04-1 확정] 같은 날짜·상태·우선순위에서 시각 없는 마감은 시각 있는 마감 뒤에 둔다.
 2. 한 일: 오늘(서울 자정~) 완료를 doneAt 내림차순 최대 4개 + doneCount
+   - [D04-3 확정] 요청 시작 시 서울 날짜를 한 번만 정해 완료 조회 범위와 상단 바 today에 같은 값을 쓴다. 마감 문구(dueLabel)는 이 날짜에 고정하지 않는다.
 3. 하고 싶은 일: WISH를 생성 오름차순 최대 4개 + totalCount + hiddenCount
-4. 진행률: done / (남은 TODO·DOING + 오늘 완료) 퍼센트 (분모 0이면 0%)
+4. 진행률: done / (남은 TODO·DOING + 오늘 완료) 퍼센트 (분모 0이면 0%, 반올림한 정수 퍼센트)
+   - [D04-2 확정] 진행률은 반올림한 정수 퍼센트이고, 분모가 0이면 0%다.
 5. 상단 바: today(ISO)·dateLabel·doingTask(없으면 null)·progress
 6. 각 TaskResponse는 DueLabeler로 dueLabel·urgent 계산
 > 일정·하단 바는 이번 spec 범위 밖이라 빈/자리 데이터로 둔다.
@@ -334,6 +340,9 @@ record WishPanel(
 - `MethodArgumentNotValidException` → 400, 필드별 한국어 메시지
 - `HttpMessageNotReadableException` → 400 (잘못된 JSON 본문·잘못된 enum 값)
 - `MethodArgumentTypeMismatchException` → 400 (쿼리 파라미터 타입 불일치)
+- `NoResourceFoundException`, `NoHandlerFoundException` → 404 `RESOURCE_NOT_FOUND` (리소스·핸들러 없음)
+- `HttpRequestMethodNotSupportedException` → 405 `METHOD_NOT_ALLOWED` (표준 예외의 Allow 헤더 보존)
+- `HttpMediaTypeNotSupportedException` → 415 `UNSUPPORTED_MEDIA_TYPE`
 - 그 외 → 500
 > 분류: 검증 실패·JSON/enum/파라미터 오류(400) · 없음(404) · 규칙 위반(409) · 그 외(500). 사용자에게 스택 트레이스·내부 정보 노출 금지.
 
@@ -347,6 +356,12 @@ record ErrorResponse(String code, String message) {}
 `DueLabeler`가 `Clock`을 주입받아 `Task` → `dueLabel`·`urgent`를 계산한다.  
 `dueDate`는 `LocalDate`, `dueTime`은 `LocalTime` 또는 null, `now`는 `OffsetDateTime.now(clock)` 기준.
 
+**확정 사항 (D02)**
+- 남은 시간 분 값 `minutes`는 `target - now`의 초 단위 원본에서 초를 버린 분(0 방향 절삭)이다. 라벨과 urgent 판정은 이 `minutes` 하나를 공통으로 쓴다.
+- 119분 59초 남음 → minutes = 119 → urgent = true. 정확히 120분 남음 → minutes = 120 → urgent = false.
+- 마감 후 60초 미만 → minutes = 0 → "지금 마감"(urgent = true). 60초가 지나야 "1분 지남"이 된다. 마감 전 60초 미만도 절삭 결과 0이므로 같은 "지금 마감"이다.
+- 시각 없는 마감의 라벨 우선순위: 지남(due_date < 오늘, "M/D 마감") → 오늘 중 → 내일 마감 → 이번 주 마감 → M/D 마감. 일요일 당일 마감은 "오늘 중"이다.
+
 ```
 [due_date == null]
   → dueLabel = "마감 없음", urgent = false
@@ -356,16 +371,16 @@ record ErrorResponse(String code, String message) {}
   날짜 접두어: due_date == 오늘 → "" / == 내일 → "내일 " / 그 외 → "M/D "
     예: "15:00 마감", "내일 15:00 마감", "11/8 15:00 마감"
   기본 = 접두어 + "HH:mm 마감"
-  diff = (target - now) (분 단위, 서울 기준)
-  urgent = (diff < 120)   // 2시간 이내 남음 또는 지남
-  diff < 0 (지남):
-    |diff| < 60         → " · N분 지남"               (urgent = true)
-    60 <= |diff| < 1440 → " · N시간 M분 지남"          (urgent = true, M=0이면 "N시간 지남")
-    |diff| >= 1440      → " · N일 지남"                (urgent = true, N = floor(|diff|/1440))
-  diff == 0             → " · 지금 마감"               (urgent = true)
-  0 < diff < 60         → " · N분 남음"                (urgent = true)
-  60 <= diff < 120      → " · 1시간 남음"(정확히 60) / " · 1시간 M분 남음"(M>0)  (urgent = true)
-  diff >= 120           → (접미어 없음)                (urgent = false)
+  minutes = (target - now)의 초 단위 값 / 60 (0 방향 절삭, 서울 기준)
+  urgent = (minutes < 120)   // 2시간 이내 남음 또는 지남
+  minutes < 0 (지남, 마감 후 60초 이상):
+    |minutes| < 60         → " · N분 지남"               (urgent = true)
+    60 <= |minutes| < 1440 → " · N시간 M분 지남"          (urgent = true, M=0이면 "N시간 지남")
+    |minutes| >= 1440      → " · N일 지남"                (urgent = true, N = floor(|minutes|/1440))
+  minutes == 0          → " · 지금 마감"               (urgent = true, 마감 후 60초 미만 포함)
+  0 < minutes < 60      → " · N분 남음"                (urgent = true)
+  60 <= minutes < 120   → " · 1시간 남음"(정확히 60) / " · 1시간 M분 남음"(M>0)  (urgent = true)
+  minutes >= 120        → (접미어 없음)                (urgent = false)
   → dueLabel = 기본 + 접미어
 
 [due_date != null, due_time == null]  — 아래 순서로 판정
@@ -527,11 +542,11 @@ WISH 7개 (카테고리·우선순위 다양) + TODO 4개 (마감 다양) + DOIN
 
 | 테스트 케이스 | 검증 내용 |
 |---|---|
-| 시각 마감 긴급 경계 | 정확히 2시간 남음(urgent=false) / 2시간 미만(urgent=true) / 0분(지금 마감) / 지남(urgent=true) |
+| 시각 마감 긴급 경계 | 정확히 2시간 남음(urgent=false) / 2시간 미만(urgent=true) / 119분 59초 남음(urgent=true, 119분으로 절삭) / 0분(지금 마감) / 마감 후 59초(지금 마감) / 마감 후 60초(1분 지남, urgent=true) |
 | 시각 마감 문구 | "N분 남음", "1시간 남음"(정확히 60분), "1시간 M분 남음", "N분 지남", "N시간 M분 지남", "N일 지남" |
 | 날짜 접두어 | 오늘(생략) / 내일("내일 ") / 그 외("M/D ") |
 | 자정 전후 | 오늘 23:59 vs 내일 00:01 (서울 자정 기준 날짜 비교) |
-| 일요일 경계 | 오늘이 일요일일 때 `nextOrSame(SUNDAY)`가 오늘 → "이번 주 마감" |
+| 일요일 경계 | 오늘이 일요일일 때 `nextOrSame(SUNDAY)`가 오늘을 가리키고, 라벨은 "오늘 중"(due_date == 오늘이 우선, "이번 주 마감" 아님) |
 | 시각 없는 마감 | due_date < 오늘/==오늘/==내일/==이번 주 일요일/그 외, 항상 urgent=false |
 | 마감 없음 | due_date == null → "마감 없음", urgent=false |
 

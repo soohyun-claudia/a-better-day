@@ -1,0 +1,485 @@
+/* A Better Day 공통 스타일: 색은 :root 변수로만 정의한다. */
+/* 로컬 글꼴: 라틴 부분집합 정적 파일이다. 한글 글리프는 --font-sans의 다음 글꼴로 대체된다. */
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-latin-regular.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-v23-latin-regular.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-v23-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-v23-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 한글 글꼴: 굵기별 정적 파일이다. 한글 범위만 담당하고 라틴은 위의 파일을 쓴다. */
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-korean-500.woff2") format("woff2");
+  unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-korean-600.woff2") format("woff2");
+  unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F;
+}
+
+@font-face {
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-sans-kr-v40-korean-700.woff2") format("woff2");
+  unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F;
+}
+
+:root {
+  --color-bg: #0b0d11;
+  --color-card: #141821;
+  --color-card-border: #262d3d;
+  --color-card-inner: #1b2030;
+  --color-divider: #222836;
+  --color-text: #eef0f4;
+  --color-text-muted: #98a0b0;
+  --color-blue: #62aeff;
+  --color-green: #6fd39a;
+  --color-orange: #ff9a52;
+  --color-red: #ff6b6b;
+  --color-input-border: #2f384b;
+  --color-btn-border: #3a4358;
+  --color-green-soft: rgba(111, 211, 154, 0.15);
+  --color-blue-soft: rgba(98, 174, 255, 0.12);
+  --bs-body-font-weight: 500;
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --gap-base: clamp(0.5rem, 0.9vw, 1rem);
+  --radius-card: 0.75rem;
+}
+
+html,
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body {
+  padding: var(--gap-base);
+  gap: var(--gap-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 0.85vw, 1rem);
+}
+
+/* 카드 공통 */
+.box_card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  padding: clamp(0.75rem, 1.2vw, 1.5rem);
+  min-height: 0;
+}
+
+.txt_muted {
+  color: var(--color-text-muted);
+}
+
+.tit_section {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.5rem);
+  font-weight: 700;
+}
+
+.txt_count {
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+}
+
+.txt_count_done {
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+/* 상단 바 */
+#topBar {
+  flex: 0 0 auto;
+}
+
+.time_clock {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 3.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.time_date {
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.1vw, 1.3rem);
+}
+
+.box_top_focus {
+  min-width: 0;
+  border-left: 1px solid var(--color-divider);
+  border-right: 1px solid var(--color-divider);
+}
+
+.box_top_focus > * {
+  min-width: 0;
+}
+
+.ico_dot_doing {
+  flex: 0 0 auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--color-blue);
+}
+
+.txt_focus_title {
+  min-width: 0;
+  font-size: clamp(1.1rem, 1.7vw, 2rem);
+  font-weight: 700;
+}
+
+.box_progress {
+  min-width: 12rem;
+}
+
+.box_progress_bar {
+  height: 0.5rem;
+  background-color: var(--color-card-inner);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.box_progress_fill {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-green);
+  border-radius: 999px;
+}
+
+.num_progress {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 2.8vw, 3.4rem);
+  font-weight: 700;
+  color: var(--color-green);
+  line-height: 1;
+}
+
+/* 3단 영역 */
+#mainContent {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--gap-base);
+}
+
+#mainContent > section,
+.wrap_right_panels {
+  min-height: 0;
+  min-width: 0;
+}
+
+.wrap_right_panels > section {
+  flex: 1 1 0;
+}
+
+#sectionDone {
+  flex: 0.75 1 0;
+}
+
+.list_scroll_hide {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 할 일 입력창 */
+.box_task_add {
+  border: 1px solid var(--color-input-border);
+  border-radius: 0.6rem;
+  background-color: var(--color-card);
+  padding: 0.6rem 0.9rem;
+}
+
+.tf_task_add {
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  outline: 0;
+  width: 100%;
+  font-size: 1.05em;
+  font-weight: inherit;
+}
+
+.tf_task_add::placeholder {
+  color: var(--color-text-muted);
+}
+
+.box_task_add:focus-within {
+  border-color: var(--color-blue);
+}
+
+.tf_task_add:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* 하단 바 */
+#bottomBar {
+  flex: 0 0 clamp(5.5rem, 12vh, 9rem);
+  display: grid;
+  grid-template-columns: 0.6fr 2.2fr 1.5fr;
+  gap: var(--gap-base);
+}
+
+#bottomBar > section {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.num_week_done {
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 3vw, 3.4rem);
+  font-weight: 700;
+  color: var(--color-green);
+  line-height: 1;
+}
+
+/* 오류 토스트: 색 의미(주황·파랑·초록·빨강)를 쓰지 않는 중립 톤 */
+.box_toast {
+  background-color: var(--color-card-inner);
+  color: var(--color-text);
+  border: 1px solid var(--color-btn-border);
+  border-radius: var(--radius-card);
+}
+
+/* 공통 보조 */
+.hide {
+  display: none !important;
+}
+
+.txt_empty_list {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+.txt_focus_empty {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ico_btn_glyph {
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+/* 오늘 할 일 행 */
+.box_task {
+  background-color: var(--color-card-inner);
+  border: 1px solid var(--color-divider);
+  border-left-width: 3px;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.box_task_doing {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue-soft);
+}
+
+.box_task_urgent {
+  border-left-color: var(--color-orange);
+}
+
+.box_task_body {
+  min-width: 0;
+}
+
+.txt_task_title {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.box_task_meta {
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+.box_task_meta > * {
+  white-space: nowrap;
+}
+
+.txt_task_doing {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.txt_priority_high,
+.txt_due_urgent {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.btn_task_check,
+.btn_task_start {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-btn-border);
+  background: transparent;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-weight: inherit;
+}
+
+.btn_task_check .ico_btn_glyph {
+  visibility: hidden;
+}
+
+.btn_task_check:hover {
+  border-color: var(--color-green);
+  background-color: var(--color-green-soft);
+  color: var(--color-green);
+}
+
+.btn_task_check:hover .ico_btn_glyph {
+  visibility: visible;
+}
+
+.btn_task_check:focus-visible,
+.btn_task_start:focus-visible,
+.btn_wish_promote:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* 한 일 행 */
+.box_done {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ico_done_check {
+  color: var(--color-green);
+}
+
+.time_done {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+/* 하고 싶은 일 행 */
+.box_wish {
+  background-color: var(--color-card-inner);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.box_wish_body {
+  min-width: 0;
+}
+
+.txt_wish_category {
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+}
+
+.btn_wish_promote {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid var(--color-btn-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  padding: 0.25rem 0.8rem;
+}
+
+/* 하는 중 점 깜빡임 */
+.ico_dot_doing {
+  animation: pulse_doing 2s ease-in-out infinite;
+}
+
+@keyframes pulse_doing {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ico_dot_doing {
+    animation: none;
+  }
+}

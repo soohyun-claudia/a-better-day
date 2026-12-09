@@ -9,6 +9,7 @@ inclusion: always
 - 백엔드: Java 25 (LTS), Spring Boot 4.1.2, Spring Web, Spring Data JPA(Hibernate), Bean Validation, Flyway, Lombok
 - DB: PostgreSQL (로컬 Docker Compose). Oracle, H2는 쓰지 않는다.
 - 프론트: HTML, Bootstrap 5.3.8, 바닐라 JavaScript. React 등 프레임워크, 번들러, npm 빌드는 쓰지 않는다. Bootstrap 6은 알파라서 쓰지 않는다.
+- 화면단은 HTML과 바닐라 JavaScript로 구현하되, 레이아웃·간격·정렬·반응형 배치 같은 기본 뼈대와 유틸리티는 Bootstrap의 grid, flex, spacing, sizing, display 유틸리티를 우선 사용한다. 모달과 토스트 같은 공통 UI 뼈대도 Bootstrap 컴포넌트를 사용하고, 프로젝트 고유의 시각 표현과 세부 동작만 `common.css`와 바닐라 JavaScript로 보완한다.
 - Bootstrap은 bootstrap.bundle.min.js(UMD, Popper 포함)를 static/vendor/에 로컬 파일로 두고, index.html에서 일반 <script>로 먼저 불러온다. 앱 코드(ES 모듈)는 window.bootstrap으로 접근하며 Bootstrap 파일을 ESM으로 import하지 않는다. Bootstrap JS API 호출은 modal.js 한 파일에서만 한다.
 - 서버는 Spring Boot가 정적 파일(src/main/resources/static)과 REST API를 함께 제공한다.
 - 로그인과 Spring Security는 넣지 않는다. (나중에 AWS 배포 단계에서 검토)
@@ -41,8 +42,9 @@ inclusion: always
 - task의 마감은 due_date(DATE)와 due_time(TIME) 두 컬럼으로 저장한다. 시간대 없는 서울 기준 로컬 값이며, timestamptz 규칙의 의도된 예외다.
 - 시각이 있는 마감은 date + time, 날짜만 있는 마감(오늘 중, 내일, 11/6)은 date만, 마감 없음은 둘 다 null이다. due_time만 있는 행은 만들 수 없다.
 - "이번 주"는 이번 주(월~일)의 일요일 날짜를 due_date에 저장하고 due_time은 null로 둔다. 별도 컬럼은 두지 않는다.
-- 마감 표기 우선순위: 지남 → 오늘 중 → 내일 → 이번 주 일요일이면 "이번 주 마감" → 그 외 "M/D 마감". 일요일에는 "오늘 중"이 먼저 적용된다.
+- 마감 표기 우선순위(D03): 지남 → 오늘 중 → 내일 마감 → 이번 주 마감 → M/D 마감. 일요일에는 "오늘 중"이 먼저 적용된다.
 - 이 표기 계산(dueLabel, urgent)은 백엔드의 한 곳에서만 한다.
+- 기준 날짜는 요청 시작 시점의 서울 날짜 하나를 공유하고(D04-3), 긴급은 남은 시간을 분 단위로 버림해 120분 미만이면 임박이다(D02). 상세는 design.md의 확정 사항을 따른다.
 
 ## 역할 분리 (백엔드 / 프론트)
 - 데이터 가공은 전부 백엔드에서 한다. 프론트는 받은 값을 그리기만 한다.
@@ -50,6 +52,7 @@ inclusion: always
 - 프론트가 하지 않는 것: 정렬, 필터, 집계, 날짜·시간 계산, 마감 문구 만들기, 긴급 판정
 - 프론트가 하는 것: fetch, DOM 렌더링, 이벤트 처리, 레이아웃 환산(분 × 0.9px 같은 단순 곱셈), 시계 표시
 - 예외: 시계(HH:mm)는 1초 단위 갱신이 필요해 브라우저 시간으로 그린다. 표시에만 쓰고 판단에는 쓰지 않는다.
+- 예외: 완료 시각(ISO→HH:mm, Intl.DateTimeFormat, Asia/Seoul 고정)과 서버가 준 숫자를 끼워 넣는 고정 문구("남은 N개")는 표시용으로 프론트가 만든다.
 - 예외: 입력 검증(공백 제거, 빈 제목 거부, 글자 수 제한)은 사용자에게 빨리 알리기 위해 프론트에서도 한다. 최종 판단은 서버다.
 - "N분 후", "N분 남음" 같은 값은 서버가 계산해 내려주고, 프론트가 30~60초마다 목록을 다시 불러와서 갱신한다.
 - 비즈니스 규칙(DOING 1개, 승격 기본값 등)은 서버가 강제하고, 프론트는 서버 응답으로 화면을 갱신한다.
@@ -71,6 +74,7 @@ inclusion: always
 ## 테스트
 - JUnit 5와 Spring Boot Test를 쓴다.
 - Repository와 통합 테스트는 실제 운영과 같은 PostgreSQL 환경(Testcontainers)을 우선 사용한다.
+- Testcontainers는 2.x 좌표(testcontainers-postgresql, testcontainers-junit-jupiter, BOM testcontainers-bom)를 쓴다. (1.x 패키지와 다르다)
 - 상태 전환 규칙처럼 비즈니스 규칙이 있는 Service는 단위 테스트를 반드시 작성한다.
 
 ## 작업 방식
