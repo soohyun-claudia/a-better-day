@@ -100,7 +100,7 @@
 ### T-13. 정적 파일 기반 구성
 - [x] `static/vendor/bootstrap-5.3.8/` 파일 확인 (이미 있음, 다운로드 불필요)
 - [x] `common.css` 작성: `:root` CSS 변수, 기본 레이아웃 스타일
-  - (글꼴 `@font-face`는 별도 task에서 추가, 이번 task에서는 글꼴 없이 진행)
+  - (글꼴 `@font-face`는 별도 task에서 추가, 이번 task에서는 글꼴 없이 진행) → 완료: 로컬 woff2 연결
 
 ### T-14. index.html 기본 레이아웃
 - [x] `index.html` 작성: `data-bs-theme="dark"`, 100vh 고정, 스크롤 방지
@@ -175,7 +175,7 @@
   - DueLabeler로 각 TaskResponse에 dueLabel·urgent 들어감 확인
 
 ### T-21. TaskRepository 통합 테스트 (Testcontainers)
-- [ ] `TaskRepositoryTest` 작성
+- [x] `TaskRepositoryTest` 작성
   - `findDoneToday`: 어제 완료된 항목이 today 조회에서 제외됨 확인
   - `findByStatusIn`: 상태 필터 정상 동작 확인
   - DOING partial unique index(삭제 조건 포함): 두 번째 DOING 삽입 시 예외 발생 확인
