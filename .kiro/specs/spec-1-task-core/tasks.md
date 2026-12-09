@@ -110,20 +110,20 @@
 - [x] 하단 바 HTML 골격 (자리, `#bottomBar`)
 
 ### T-15. api.js 작성
-- [ ] `fetchDashboard()` — GET /api/dashboard (화면 전체)
-- [ ] `fetchTasks(statusFilter)` — GET /api/tasks (범용, 화면 미사용)
-- [ ] `createTask(payload)` — POST /api/tasks
-- [ ] `patchTask(id, body)` — PATCH /api/tasks/{id} (body 예: `{"status":"DOING"}`)
-- [ ] 오류 발생 시 콘솔 오류 기록, 호출부에 예외 전파
+- [x] `fetchDashboard()` — GET /api/dashboard (화면 전체)
+- [x] `fetchTasks(statusFilter)` — GET /api/tasks (범용, 화면 미사용)
+- [x] `createTask(payload)` — POST /api/tasks
+- [x] `patchTask(id, body)` — PATCH /api/tasks/{id} (body 예: `{"status":"DOING"}`)
+- [x] 오류 발생 시 콘솔 오류 기록, 호출부에 예외 전파
 
 ### T-16. render.js 작성
-- [ ] `renderTopBar(topBar)`: dateLabel, 집중할 일 or 안내 문구, 진행률 막대 (시계 HH:mm은 브라우저)
-- [ ] `renderTodoPanel(todayTodo)`: 받은 정렬·최대 7개 items + hiddenCount만 그림, 각 행(체크·제목·우선순위·dueLabel·▶), DOING 강조
-- [ ] `renderDonePanel(done)`: 받은 최대 4개 items + doneCount, 완료 시각, 빈 상태 문구
-- [ ] `renderWishPanel(wish)`: 받은 최대 4개 items + totalCount + hiddenCount, 카테고리 태그, 이번 주 버튼
-- [ ] `renderSchedulePlaceholder()` / `renderBottomBarPlaceholder()`
-- [ ] `formatDeadline`/`isUrgent` 만들지 않음 (서버 dueLabel/urgent 그대로 표시)
-- [ ] 사용자 입력 텍스트는 `textContent`로 삽입 (XSS 방지)
+- [x] `renderTopBar(topBar)`: dateLabel, 집중할 일 or 안내 문구, 진행률 막대 (시계 HH:mm은 브라우저)
+- [x] `renderTodoPanel(todayTodo)`: 받은 정렬·최대 7개 items + hiddenCount만 그림, 각 행(체크·제목·우선순위·dueLabel·▶), DOING 강조
+- [x] `renderDonePanel(done)`: 받은 최대 4개 items + doneCount, 완료 시각, 빈 상태 문구
+- [x] `renderWishPanel(wish)`: 받은 최대 4개 items + totalCount + hiddenCount, 카테고리 태그, 이번 주 버튼
+- [x] `renderSchedulePlaceholder()` / `renderBottomBarPlaceholder()`
+- [x] `formatDeadline`/`isUrgent` 만들지 않음 (서버 dueLabel/urgent 그대로 표시)
+- [x] 사용자 입력 텍스트는 `textContent`로 삽입 (XSS 방지)
 
 ### T-17a. app.js 작성 (갱신·로드)
 - [ ] `refreshAll()`: `fetchDashboard()` 후 각 패널 렌더링
@@ -146,7 +146,7 @@
 ## PHASE 5. 테스트
 
 ### T-18. TaskService 단위 테스트
-- [ ] `TaskServiceTest` 작성 (JUnit 5 + Mockito, 고정 Clock)
+- [x] `TaskServiceTest` 작성 (JUnit 5 + Mockito, 고정 Clock)
   - DOING 단일 규칙: ▶ 눌렀을 때 기존 DOING → TODO 전환 + flush 순서 확인
   - DOING이 없는 상태에서 ▶: 정상 동작 확인
   - WISH가 아닌 task에 TODO 전환(승격) 시 `BusinessException`(409) 발생 확인
@@ -165,7 +165,7 @@
   - due_date 없음 → "마감 없음", urgent=false 확인
 
 ### T-20. DashboardService 단위 테스트
-- [ ] `DashboardServiceTest` 작성 (JUnit 5 + Mockito, 고정 Clock)
+- [x] `DashboardServiceTest` 작성 (JUnit 5 + Mockito, 고정 Clock)
   - 오늘 할 일 정렬: DOING → priority(HIGH→MEDIUM→LOW) → 마감 빠른 순(없음은 뒤) → 생성 오름차순
   - 오늘 할 일 최대 7개 제한 + hiddenCount(전체 - 표시) 계산 확인
   - 한 일 최대 4개 제한(doneAt 내림차순) + doneCount(오늘 완료 전체) 확인

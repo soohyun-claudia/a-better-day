@@ -13,4 +13,9 @@
 
 | T-20-R02 | T-20 | P3 | `src/main/java/com/abetterday/task/service/TaskService.java:66` | 인자 없는 공개 메서드 `getDoneToday()`가 호환용으로 남아 있음 | `src/main`과 `src/test`의 참조를 검색한 결과 인자 없는 호출은 0건이며 대시보드는 날짜를 전달함 | 저장소 밖의 호출 여부와 기존 API 호환성, 공개 메서드를 유지할 필요를 별도로 검토한 뒤 삭제 여부 결정 | FIXED — 인자 없는 `getDoneToday()` 삭제, `getDoneToday(LocalDate)` 오버로드만 유지 |
 
+| T-15-R01 | T-15 | P2 | `src/main/resources/static/js/api.js:54` | 성공 HTTP 상태에서 JSON 파싱 실패 시 오류 형식과 콘솔 기록이 빠짐 | 모의 fetch가 JSON이 아닌 HTTP 200 본문을 반환하면 SyntaxError가 전파되고 콘솔 오류는 0건 | 실패를 기록하고 호출부가 처리할 code·message가 있는 오류로 전파 | RESOLVED — HTTP 200의 잘못된 JSON에서 콘솔 오류 1건과 UNKNOWN_ERROR ApiError 전파를 Chrome에서 확인 |
+| T-16-R02 | T-16 | P2 | `src/main/resources/static/css/common.css:244`, `:252` | DOING 행의 파란 배경 강조 누락 | Chrome에서 일반 TODO와 DOING 모두 배경 rgb(27, 32, 48), DOING 테두리만 파랑 | REQ-4-3에 따라 파랑 계열 배경으로 강조하고 진행 중 뱃지 유지 | OPEN |
+| T-16-R03 | T-16 | P2 | `src/main/resources/static/js/render.js:196`, `:201` | 일정 안내 중복과 하단 Spec 4 안내 삭제 | 기존 HTML에서 두 자리 렌더러를 실행하면 일정에 기존 Spec 3 외의 안내가 추가되고 하단의 Spec 4 안내가 일반 문구로 교체됨. T-14-R01의 정적 골격 정정 이후 렌더 단계에서 생긴 문제 | 일정과 하단에 지정된 Spec 3·4 안내를 각 한 번 표시(REQ-4-6·4-7) | OPEN |
+| T-16-R04 | T-16 | P3 | `src/main/resources/static/js/render.js:106`, `:109` | 생성 클래스 이름 두 개가 최대 세 단계 규칙을 넘음 | `txt_task_priority_high`와 `txt_task_due_urgent`는 네 단계이며 common.css:279에서도 사용 | 등록된 prefix를 유지하면서 세 단계 이내로 이름을 정리 | OPEN |
+
 T-19 오등록 정정 이력은 보존한다.

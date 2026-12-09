@@ -82,11 +82,17 @@ body {
 }
 
 .box_top_focus {
+  min-width: 0;
   border-left: 1px solid var(--color-divider);
   border-right: 1px solid var(--color-divider);
 }
 
+.box_top_focus > * {
+  min-width: 0;
+}
+
 .ico_dot_doing {
+  flex: 0 0 auto;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
@@ -94,6 +100,7 @@ body {
 }
 
 .txt_focus_title {
+  min-width: 0;
   font-size: clamp(1.1rem, 1.7vw, 2rem);
   font-weight: 700;
 }
@@ -129,13 +136,14 @@ body {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1.45fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
   gap: var(--gap-base);
 }
 
 #mainContent > section,
 .wrap_right_panels {
   min-height: 0;
+  min-width: 0;
 }
 
 .wrap_right_panels > section {
@@ -215,4 +223,173 @@ body {
   font-weight: 700;
   color: var(--color-green);
   line-height: 1;
+}
+
+/* 공통 보조 */
+.hide {
+  display: none !important;
+}
+
+.txt_empty_list {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+.txt_focus_empty {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.ico_btn_glyph {
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+/* 오늘 할 일 행 */
+.box_task {
+  background-color: var(--color-card-inner);
+  border: 1px solid var(--color-divider);
+  border-left-width: 3px;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.box_task_doing {
+  border-color: var(--color-blue);
+}
+
+.box_task_urgent {
+  border-left-color: var(--color-orange);
+}
+
+.box_task_body {
+  min-width: 0;
+}
+
+.txt_task_title {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.box_task_meta {
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+.box_task_meta > * {
+  white-space: nowrap;
+}
+
+.txt_task_doing {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.txt_task_priority_high,
+.txt_task_due_urgent {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.btn_task_check,
+.btn_task_start {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-btn-border);
+  background: transparent;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn_task_check .ico_btn_glyph {
+  visibility: hidden;
+}
+
+.btn_task_check:hover {
+  border-color: var(--color-green);
+  background-color: var(--color-green-soft);
+  color: var(--color-green);
+}
+
+.btn_task_check:hover .ico_btn_glyph {
+  visibility: visible;
+}
+
+.btn_task_check:focus-visible,
+.btn_task_start:focus-visible,
+.btn_wish_promote:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* 한 일 행 */
+.box_done {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ico_done_check {
+  color: var(--color-green);
+}
+
+.time_done {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+/* 하고 싶은 일 행 */
+.box_wish {
+  background-color: var(--color-card-inner);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.box_wish_body {
+  min-width: 0;
+}
+
+.txt_wish_category {
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+}
+
+.btn_wish_promote {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid var(--color-btn-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  padding: 0.25rem 0.8rem;
+}
+
+/* 하는 중 점 깜빡임 */
+.ico_dot_doing {
+  animation: pulse_doing 2s ease-in-out infinite;
+}
+
+@keyframes pulse_doing {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ico_dot_doing {
+    animation: none;
+  }
 }
